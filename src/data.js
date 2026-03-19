@@ -6,7 +6,7 @@ const Image = {
 
 export default Image;
 
-import Tools1 from "/assets/tools/vscode.png";
+
 import Tools2 from "/assets/tools/reactjs.png";
 import Tools3 from "/assets/tools/laravel.png";
 import Tools4 from "/assets/tools/tailwind.png";
@@ -22,13 +22,6 @@ import Tools13 from "/assets/tools/kotlin.png";
 import Tools14 from "/assets/tools/flutter.png";
 
 export const listTools = [
-  {
-    id: 1,
-    gambar: Tools1,
-    nama: "Visual Studio Code",
-    ket: "Code Editor",
-    dad: "100",
-  },
   {
     id: 2,
     gambar: Tools2,
@@ -112,13 +105,6 @@ export const listTools = [
     nama: "Kotlin",
     ket: "Language",
     dad: "1300",
-  },
-  {
-    id: 14,
-    gambar: Tools14,
-    nama: "Flutter",
-    ket: "Framework",
-    dad: "1400",
   },
 ];
 
