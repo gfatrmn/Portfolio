@@ -3,9 +3,7 @@ import DataImage from "./data"
 import { listTools, listProyek, listEducation } from "./data"
 
 function App() {
-
   useEffect(() => {
-
     window.scrollTo(0, 0)
 
     const reveal = () => {
@@ -33,27 +31,27 @@ function App() {
       {/* HERO */}
       <section
         id="home"
-        className="hero reveal grid md:grid-cols-2 text-white pt-32 items-center cl:gap-0 gap-6 grid-cols-1"
+        className="hero reveal grid md:grid-cols-2 text-white pt-32 items-center md:gap-8 gap-10 grid-cols-1 px-5"
       >
-        <div className="reveal-left">
-          <h1 className="text-5xl/tight font-bold mb-6">
+        <div className="reveal-left text-center md:text-left">
+          <h1 className="text-4xl md:text-5xl/tight font-bold mb-6">
             Hi, Saya{" "}
             <span className="text-violet-500">
               Ghufrofi Fathurrahman
             </span>
           </h1>
 
-          <p className="text-base/loose mb-6 opacity-50">
+          <p className="text-base/loose mb-8 opacity-50">
             Seorang Web Developer dan Mobile Developer yang berfokus pada
             pembuatan aplikasi modern, responsif, dan mudah digunakan.
             Memiliki minat yang besar dalam merancang dan mengembangkan solusi
             digital yang mampu memberikan pengalaman terbaik bagi pengguna.
           </p>
 
-          <div className="flex items-center sm:gap-4 gap-2">
+          <div className="flex justify-center md:justify-start items-center sm:gap-4 gap-2">
             <a
               href="#proyek"
-              className="px-5 py-2 rounded-2xl
+              className="px-6 py-3 rounded-2xl
               bg-white/[0.05] backdrop-blur-md
               text-white font-semibold
               border border-white/10 border-violet-500
@@ -61,12 +59,12 @@ function App() {
               hover:shadow-[0_0_15px_rgba(139,92,246,0.6)]
               transition-all duration-300"
             >
-              Lihat Proyek
+              Likat Proyek
             </a>
           </div>
         </div>
 
-        <div className="md:ml-auto reveal-right float">
+        <div className="md:ml-auto reveal-right float flex justify-center w-full mt-6 md:mt-0">
           <div className="
             p-3
             rounded-3xl
@@ -81,10 +79,13 @@ function App() {
               src={DataImage.HeroImage}
               alt="Hero Image"
               className="
-                w-[350px]
+                w-full
+                max-w-[280px] md:max-w-[350px]
                 rounded-2xl
                 hover:scale-105
                 transition duration-300
+                mx-auto
+                object-cover
               "
               loading="lazy"
             />
@@ -95,13 +96,12 @@ function App() {
       {/* TENTANG */}
       <section
         id="tentang"
-        className="tentang mt-32 text-white grid md:grid-cols-2 gap-16 items-start"
+        className="tentang mt-25 text-white grid md:grid-cols-2 gap-16 items-start px-5"
       >
-        {/* kiri */}
         <div className="reveal-left">
           <h1 className="text-4xl font-bold mb-6">Tentang Saya</h1>
 
-          <p className="text-zinc-400 leading-relaxed mb-8">
+          <p className="text-zinc-400 leading-relaxed mb-8 text-justify md:text-left">
             Saya adalah mahasiswa D3 Manajemen Informatika di Politeknik Negeri
             Malang yang memiliki ketertarikan besar di bidang pengembangan
             aplikasi dan teknologi digital. Saya fokus mempelajari Web
@@ -118,7 +118,6 @@ function App() {
           </p>
         </div>
 
-        {/* timeline */}
         <div className="relative pl-10 reveal-right">
           <div className="absolute left-3 top-0 h-full w-[3px] bg-gradient-to-b from-blue-500 via-purple-500 to-transparent"></div>
 
@@ -147,11 +146,10 @@ function App() {
                     group-hover:shadow-[0_0_12px_rgba(59,130,246,0.9)]"
                   ></span>
 
-                  <div className="flex justify-between items-start">
+                  <div className="flex flex-col md:flex-row justify-between md:items-start gap-1 md:gap-0">
                     <h3 className="text-xl font-semibold text-white">
                       {edu.nama}
                     </h3>
-
                     {edu.tahun && (
                       <span className="text-sm text-zinc-400 group-hover:text-blue-400 transition">
                         {edu.tahun}
@@ -174,17 +172,17 @@ function App() {
       </section>
 
       {/* TECH STACK */}
-      <div className="tools mt-20 text-white reveal">
-        <h1 className="text-4xl font-bold mb-4">
+      <div className="tools py-10 mt-5 text-white reveal px-5">
+        <h1 className="text-4xl font-bold mb-4 text-center md:text-left">
           Tech <span className="text-violet-500">Stack</span>
         </h1>
 
-        <p className="xl:w-2/5 lg:w-2/4 md:w-2/3 sm:w-2/3 w-full text-base/loose opacity-60">
+        <p className="xl:w-2/5 lg:w-2/4 md:w-2/3 sm:w-2/3 w-full text-base/loose opacity-60 text-center md:text-left mx-auto md:mx-0">
           Beberapa teknologi dan tools yang saya gunakan untuk membangun
           website dan aplikasi mobile modern.
         </p>
 
-        <div className="tools-box mt-14 grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
+        <div className="tools-box mt-10 grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
           {listTools.map((tool) => (
             <div
               key={tool.id}
@@ -196,7 +194,6 @@ function App() {
                 className="w-12 bg-zinc-900 p-2 rounded-md group-hover:scale-110 transition"
                 loading="lazy"
               />
-
               <div>
                 <h4 className="font-bold">{tool.nama}</h4>
                 <p className="text-sm opacity-60">{tool.ket}</p>
@@ -207,7 +204,7 @@ function App() {
       </div>
 
       {/* PROYEK */}
-      <section id="proyek" className="proyek mt-20 py-10 text-white reveal">
+      <section id="proyek" className="proyek py-10 text-white reveal px-5">
         <h1 className="text-center text-4xl font-bold mb-2">
           Pro<span className="text-violet-500">yek</span>
         </h1>
@@ -246,12 +243,10 @@ function App() {
                   <h1 className="text-xl font-semibold mb-3 group-hover:text-violet-400 transition">
                     {proyek.nama}
                   </h1>
-
                   <p className="text-sm leading-relaxed opacity-70 mb-4">
                     {proyek.desk}
                   </p>
-
-                  <div className="flex flex-wrap gap-2 mb-5">
+                  <div className="flex flex-wrap gap-2 mb-2">
                     {proyek.tools.map((tool, index) => (
                       <span
                         key={index}
@@ -273,62 +268,57 @@ function App() {
       </section>
 
       {/* KONTAK */}
-      <section id="kontak" className="kontak sm:p-10 p-0 text-white reveal">
+      <section id="kontak" className="kontak py-10 text-white reveal">
         <h1 className="text-4xl mb-2 font-bold text-center">Kontak</h1>
-
         <p className="text-base/loose text-center mb-10 opacity-50">
           Mari terhubung dengan saya
         </p>
 
         <form
-          className="bg-zinc-800 p-10 sm:w-fit w-full mx-auto rounded-md"
+          className="bg-zinc-800 p-8 sm:p-10 w-full max-w-2xl mx-auto rounded-xl border border-zinc-700/50"
           autoComplete="off"
         >
           <div className="text-white flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <label className="font-semibold">Nama Lengkap</label>
-
+              <label className="font-semibold text-zinc-300">Nama Lengkap</label>
               <input
                 type="text"
                 name="nama"
                 placeholder="Masukkan Nama"
-                className="border border-zinc-500 p-2 rounded-md"
+                className="bg-zinc-900/50 border border-zinc-600 p-3 rounded-lg focus:outline-none focus:border-violet-500 transition-colors"
                 required
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="font-semibold">Email</label>
-
+              <label className="font-semibold text-zinc-300">Email</label>
               <input
                 type="email"
                 name="email"
                 placeholder="Masukkan Email"
-                className="border border-zinc-500 p-2 rounded-md"
+                className="bg-zinc-900/50 border border-zinc-600 p-3 rounded-lg focus:outline-none focus:border-violet-500 transition-colors"
                 required
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="pesan" className="font-semibold">
+              <label htmlFor="pesan" className="font-semibold text-zinc-300">
                 Pesan
               </label>
-
               <textarea
                 name="pesan"
                 id="pesan"
-                cols="45"
-                rows="7"
+                rows="5"
                 placeholder="Pesan..."
-                className="border border-zinc-500 p-2 rounded-md"
+                className="bg-zinc-900/50 border border-zinc-600 p-3 rounded-lg focus:outline-none focus:border-violet-500 transition-colors resize-none"
                 required
               ></textarea>
             </div>
 
-            <div className="text-center">
+            <div className="text-center mt-2">
               <button
                 type="submit"
-                className="bg-violet-700 p-3 rounded-lg w-full cursor-pointer border border-zinc-600 hover:bg-violet-600"
+                className="bg-violet-600 text-white font-semibold py-3 px-6 rounded-lg w-full cursor-pointer hover:bg-violet-500 hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all duration-300"
               >
                 Kirim Pesan
               </button>
